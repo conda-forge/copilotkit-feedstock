@@ -1,5 +1,5 @@
 {% set name = "copilotkit" %}
-{% set version = "1.90.2" %}
+{% set version = "1.91.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/CopilotKit/CopilotKit/archive/v{{ version }}.tar.gz
-  sha256: 43bd54181b6d483e0aa4e93731bc4235780680b57507672ff48b3e10b1271745
+  sha256: 972a038c03aeef3bcf8de50f7fc730a1833a1f6ae153b23ae74ddc8793d2517c
 
 build:
   noarch: python
