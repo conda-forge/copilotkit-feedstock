@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: copilotkit
+  version: "1.92.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/CopilotKit/CopilotKit/archive/v${{ version }}.tar.gz
+  sha256: b22bfdd3fc58caeca8a3a7977d56fb453c265ef80350952f82d3fd2cb8c2a1a2
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install sdk-python/ -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - poetry-core
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - langgraph >=0.3.25,<2.0
+    - langchain >=0.3.0
+    - ag-ui-langgraph >=0.0.35
+    - ag-ui-protocol >=0.1.15
+    - fastapi >=0.115.0,<1.0.0
+    - partialjson >=0.0.8,<0.0.9
+    - toml >=0.10.2,<0.11.0
+
+tests:
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
+  - requirements:
+      run:
+        - pip
+        - python
+    script:
+      - pip check
+
+about:
+  license: MIT
+  license_file:
+    - LICENSE
+  summary: CopilotKit is an open-source framework for building AI copilots that assist users in various tasks by leveraging large language models and other AI technologies.
+  homepage: https://github.com/CopilotKit/CopilotKit
+
+extra:
+  recipe-maintainers:
+    - rxm7706
