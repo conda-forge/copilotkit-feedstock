@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: copilotkit
-  version: "1.92.0"
+  version: "1.92.1"
 
 package:
   name: ${{ name|lower }}
@@ -11,10 +11,10 @@ package:
 
 source:
   url: https://github.com/CopilotKit/CopilotKit/archive/v${{ version }}.tar.gz
-  sha256: b22bfdd3fc58caeca8a3a7977d56fb453c265ef80350952f82d3fd2cb8c2a1a2
+  sha256: 46c9c6f8214086cb86f6e5e2b9c6078c2c260c8fd20c87022ce70e16d7853bb5
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install sdk-python/ -vv --no-deps --no-build-isolation
 
