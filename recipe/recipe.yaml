@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   name: copilotkit
-  version: "1.93.1"
+  version: "1.93.2"
 
 package:
   name: ${{ name|lower }}
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/CopilotKit/CopilotKit/archive/v${{ version }}.tar.gz
-  sha256: 0d103db38b07f49f7305390cbc4dca1e4fb0170f30dcfbb248855b6e666c22d5
+  sha256: 68216f6605abe14054f0a07f8556f7aefc746bd13944bfe8017c8d9b95fdedca
 
 build:
   number: 0
